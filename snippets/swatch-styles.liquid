@@ -107,8 +107,13 @@
       --color-border: rgb(var(--color-foreground-rgb) / var(--variant-picker-border-opacity));
     }
 
+    /* Variant images keep their own proportions so the whole image stays visible. */
     &.swatch--variant-image {
-      background-size: cover;
+      --swatch-width: calc(var(--swatch-height) * var(--swatch-aspect-ratio, 1));
+
+      background-repeat: no-repeat;
+      background-size: contain;
+      border-radius: min(var(--variant-picker-swatch-radius), var(--style-border-radius-xs));
     }
 
     @media screen and (min-width: 750px) {

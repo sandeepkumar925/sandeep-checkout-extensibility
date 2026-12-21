@@ -188,6 +188,8 @@ if (!customElements.get('add-to-cart-component')) {
  *
  * @typedef {object} ProductFormRefs
  * @property {HTMLInputElement} variantId - The form input for submitting the variant ID.
+ * @property {HTMLInputElement | undefined} giftCardVariantId - Hidden gift card line item property mirroring the variant ID.
+ * @property {HTMLInputElement | undefined} giftCardDesignImage - Hidden gift card line item property with the selected design's image URL.
  * @property {AddToCartComponent | undefined} addToCartButtonContainer - The add to cart button container element.
  * @property {HTMLElement | undefined} addToCartTextError - The add to cart text error.
  * @property {HTMLElement | undefined} acceleratedCheckoutButtonContainer - The accelerated checkout button container element.
@@ -828,8 +830,15 @@ class ProductFormComponent extends Component {
         return;
       }
 
-      const { variantId } = this.refs;
+      const { variantId, giftCardVariantId, giftCardDesignImage } = this.refs;
       variantId.value = resource?.id ?? '';
+      if (giftCardVariantId) giftCardVariantId.value = variantId.value;
+      if (giftCardDesignImage) {
+        const newDesignImage = html.querySelector(
+          `product-form-component[data-product-id="${this.dataset.productId}"] input[name="properties[_design_image]"]`
+        );
+        if (newDesignImage instanceof HTMLInputElement) giftCardDesignImage.value = newDesignImage.value;
+      }
 
       const { addToCartButtonContainer: currentAddToCartButtonContainer, acceleratedCheckoutButtonContainer } =
         this.refs;

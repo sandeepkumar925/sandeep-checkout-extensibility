@@ -106,6 +106,12 @@
     border-radius: var(--variant-picker-swatch-radius);
   }
 
+  .variant-picker .variant-option--buttons label:has(.swatch--variant-image) {
+    --focus-outline-radius: min(var(--variant-picker-swatch-radius), var(--style-border-radius-xs));
+
+    border-radius: min(var(--variant-picker-swatch-radius), var(--style-border-radius-xs));
+  }
+
   /* Variant option component */
   .variant-option {
     --options-border-radius: var(--variant-picker-button-radius);

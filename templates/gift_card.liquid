@@ -119,9 +119,54 @@
       </div>
     </header>
 
+    {{ gift_card.line_item.properties }}
     <main class="gift-card__main">
       <div class="gift-card__image-wrapper">
-        {%- if settings.logo != blank -%}
+        {%- liquid
+          # Purchased design, in order: the _design_image URL saved by blocks/buy-buttons.liquid,
+          # the gift card's variant, the _variant_id property, then the product image.
+          assign design_image_url = gift_card.properties['_design_image']
+          assign card_image = gift_card.variant.featured_image | default: gift_card.line_item.variant.featured_image
+
+          if design_image_url == blank and card_image == blank and gift_card.product != blank
+            assign purchased_variant_id = gift_card.properties['_variant_id'] | append: ''
+            if purchased_variant_id != blank
+              for variant in gift_card.product.variants
+                assign variant_id = variant.id | append: ''
+                if variant_id == purchased_variant_id
+                  assign card_image = variant.featured_image
+                  break
+                endif
+              endfor
+            endif
+          endif
+
+          if design_image_url == blank and card_image == blank and gift_card.product != blank
+            assign card_image = gift_card.product.featured_image
+          endif
+        -%}
+        {%- if design_image_url != blank -%}
+          <img
+            class="gift-card__image"
+            src="{{ design_image_url | escape }}"
+            alt="{{ gift_card.variant.title | default: gift_card.product.title | escape }}"
+            width="800"
+            height="480"
+            loading="eager"
+          >
+        {%- elsif card_image != blank -%}
+          {%- assign card_image_alt = card_image.alt | default: gift_card.product.title | escape -%}
+          {{
+            card_image
+            | image_url: width: 668
+            | image_tag:
+              class: 'gift-card__image',
+              alt: card_image_alt,
+              widths: '334, 500, 668',
+              sizes: '(min-width: 750px) 334px, 80vw',
+              loading: 'eager'
+          }}
+        {%- elsif settings.logo != blank -%}
           {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
           {{ settings.logo | image_url: width: 324 | image_tag: class: 'gift-card__image', alt: logo_alt }}
         {%- else %}

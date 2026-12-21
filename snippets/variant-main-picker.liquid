@@ -58,6 +58,30 @@
           assign swatch_count = product_option.values | map: 'swatch' | compact | size
           assign variant_style = block_settings.variant_style
 
+          # Options without admin swatches (e.g. a gift card "Design") use variant images as swatches
+          # when every value has its own image. Options whose values share an image (e.g. "Amount") keep buttons.
+          if swatch_count == 0 and settings.show_variant_image and block_settings.variant_style == 'buttons'
+            assign option_image_ids = ''
+            assign option_images_distinct = true
+            for product_option_value in product_option.values
+              assign option_image = product_option_value.variant.featured_media
+              if option_image == blank
+                assign option_images_distinct = false
+                break
+              endif
+              assign option_image_key = '|' | append: option_image.id | append: '|'
+              if option_image_ids contains option_image_key
+                assign option_images_distinct = false
+                break
+              endif
+              assign option_image_ids = option_image_ids | append: option_image_key
+            endfor
+
+            if option_images_distinct and product_option.values.size > 1
+              assign swatch_count = product_option.values.size
+            endif
+          endif
+
           if swatch_count > 0 and block_settings.show_swatches
             if block_settings.variant_style == 'dropdown'
               assign variant_style = 'swatch_dropdown'

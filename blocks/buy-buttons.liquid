@@ -67,6 +67,28 @@
           ref="variantId"
           value="{{ product.selected_or_first_available_variant.id }}"
         >
+        {%- if product.gift_card? -%}
+          {%- liquid
+            # Hidden properties read by templates/gift_card.liquid and gift card emails to show the purchased design.
+            assign design_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image
+            assign design_image_url = ''
+            if design_image != blank
+              assign design_image_url = design_image | image_url: width: 800 | prepend: 'https:'
+            endif
+          -%}
+          <input
+            type="hidden"
+            name="properties[_variant_id]"
+            ref="giftCardVariantId"
+            value="{{ product.selected_or_first_available_variant.id }}"
+          >
+          <input
+            type="hidden"
+            name="properties[_design_image]"
+            ref="giftCardDesignImage"
+            value="{{ design_image_url }}"
+          >
+        {%- endif -%}
         {%- if block_settings.gift_card_form and product.gift_card? -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section, block: block -%}
           <span class="buy-buttons-block__bar">
