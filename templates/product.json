@@ -39,6 +39,7 @@
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
+            "icons_style": "arrow",
             "slideshow_controls_style": "counter",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "right",
@@ -117,6 +118,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 0,
@@ -207,6 +209,7 @@
                 "option_1": {
                   "type": "_image-property-option",
                   "settings": {
+                    "image": "shopify://shop_images/image.png",
                     "label": "Option 1"
                   },
                   "blocks": {}
@@ -214,6 +217,7 @@
                 "option_2": {
                   "type": "_image-property-option",
                   "settings": {
+                    "image": "shopify://shop_images/image_1.png",
                     "label": "Option 2"
                   },
                   "blocks": {}
@@ -221,6 +225,7 @@
                 "option_3": {
                   "type": "_image-property-option",
                   "settings": {
+                    "image": "shopify://shop_images/image_2.png",
                     "label": "Option 3"
                   },
                   "blocks": {}
@@ -228,6 +233,7 @@
                 "option_4": {
                   "type": "_image-property-option",
                   "settings": {
+                    "image": "shopify://shop_images/image_3.png",
                     "label": "Option 4"
                   },
                   "blocks": {}
@@ -268,6 +274,7 @@
                 "stacking": true,
                 "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
                 "recipient_button_style": "default",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
