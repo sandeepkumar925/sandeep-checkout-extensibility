@@ -217,11 +217,27 @@
                     "label": "Option 2"
                   },
                   "blocks": {}
+                },
+                "option_3": {
+                  "type": "_image-property-option",
+                  "settings": {
+                    "label": "Option 3"
+                  },
+                  "blocks": {}
+                },
+                "option_4": {
+                  "type": "_image-property-option",
+                  "settings": {
+                    "label": "Option 4"
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "option_1",
-                "option_2"
+                "option_2",
+                "option_3",
+                "option_4"
               ]
             },
             "variant_picker_R3rGDr": {
