@@ -192,6 +192,38 @@
               },
               "blocks": {}
             },
+            "image_property_picker_Gc7kPq": {
+              "type": "image-property-picker",
+              "settings": {
+                "property_name": "Card image",
+                "gift_cards_only": true,
+                "image_height": 64,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "option_1": {
+                  "type": "_image-property-option",
+                  "settings": {
+                    "label": "Option 1"
+                  },
+                  "blocks": {}
+                },
+                "option_2": {
+                  "type": "_image-property-option",
+                  "settings": {
+                    "label": "Option 2"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "option_1",
+                "option_2"
+              ]
+            },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
               "settings": {
@@ -304,6 +336,7 @@
           "block_order": [
             "group_icgrde",
             "divider_VJhene",
+            "image_property_picker_Gc7kPq",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "text_aEtTtq"

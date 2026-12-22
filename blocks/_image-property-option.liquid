@@ -1,0 +1,64 @@
+{% doc %}
+  Renders one image option for blocks/image-property-picker.liquid. The parent component reads the
+  radio's value (the label) and `data-image-url` to fill the line item properties.
+
+  @example
+  {% content_for 'blocks' %}
+{% enddoc %}
+
+{%- liquid
+  assign option_label = block.settings.label | strip | default: block.settings.image.alt
+  assign option_image_url = ''
+  if block.settings.image != blank
+    assign option_image_url = block.settings.image | image_url: width: 800 | prepend: 'https:'
+  endif
+-%}
+
+<label
+  class="image-property-option"
+  {{ block.shopify_attributes }}
+>
+  <input
+    class="image-property-option__input"
+    type="radio"
+    name="image-property-{{ section.id }}"
+    value="{{ option_label | escape }}"
+    data-image-url="{{ option_image_url }}"
+    on:change="/handleChange"
+  >
+  {%- if block.settings.image != blank -%}
+    {{
+      block.settings.image
+      | image_url: width: 480
+      | image_tag:
+        class: 'image-property-option__image',
+        alt: option_label,
+        widths: '120, 240, 360, 480',
+        sizes: 'auto, 160px',
+        loading: 'lazy'
+    }}
+  {%- else -%}
+    {{ 'image' | placeholder_svg_tag: 'image-property-option__placeholder' }}
+    <span class="visually-hidden">{{ option_label | escape }}</span>
+  {%- endif -%}
+</label>
+
+{% schema %}
+{
+  "name": "t:names.image_property_option",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label",
+      "default": "t:text_defaults.image_property_option"
+    }
+  ]
+}
+{% endschema %}

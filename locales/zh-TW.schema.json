@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "image_property_option": "Image option",
+    "image_property_picker": "Image property picker",
     "404": "404",
     "colors": "調色盤",
     "custom_section": "自訂區段",
@@ -171,6 +173,8 @@
     "disclosures": "資訊揭露"
   },
   "settings": {
+    "gift_cards_only": "Show on gift cards only",
+    "property_name": "Property name",
     "alignment": "對齊",
     "autoplay": "自動播放",
     "background": "背景",
@@ -1055,6 +1059,8 @@
     "introducing_p": "<p><em>全新推出</em></p>"
   },
   "text_defaults": {
+    "image_property_name": "Card image",
+    "image_property_option": "Option",
     "button_label": "立即選購",
     "collapsible_row": "可摺疊列",
     "heading": "標題",
@@ -1093,6 +1099,7 @@
     "disclosures": "資訊揭露"
   },
   "info": {
+    "image_property_name": "Saved with the order under this name. The chosen image also shows on the gift card page.",
     "carousel_layout_on_mobile": "在行動裝置上一律使用輪播",
     "video_alt_text": "為使用輔助技術的使用者描述影片",
     "video_autoplay": "影片預設為靜音播放",

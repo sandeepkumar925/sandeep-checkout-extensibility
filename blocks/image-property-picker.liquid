@@ -1,0 +1,259 @@
+{% doc %}
+  Renders a set of merchant-uploaded image options as radio tiles. The chosen option is saved on the
+  cart line as a line item property: `properties[<property name>]` holds the option label and the hidden
+  `properties[_selected_image]` holds its image URL, read by templates/gift_card.liquid and notification emails.
+  Inputs join the product form in blocks/buy-buttons.liquid through the `form` attribute.
+
+  @example
+  {% content_for 'block', type: 'image-property-picker', id: 'image-property-picker' %}
+{% enddoc %}
+
+{%- liquid
+  assign property_name = block.settings.property_name | strip | default: 'Image'
+  assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id
+  assign legend_id = 'ImagePropertyPicker-' | append: block.id
+  assign product = closest.product
+  assign show_picker = true
+  if block.settings.gift_cards_only and product.gift_card? != true
+    assign show_picker = false
+  endif
+-%}
+
+{%- unless show_picker -%}
+  <div
+    hidden
+    {{ block.shopify_attributes }}
+  ></div>
+  {%- break -%}
+{%- endunless -%}
+
+<script
+  src="{{ 'image-property-picker.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<image-property-picker
+  class="image-property-picker spacing-style"
+  style="
+    {% render 'spacing-style', settings: block.settings %}
+    --image-property-height: {{ block.settings.image_height }}px;
+  "
+  data-form-id="{{ product_form_id }}"
+  {{ block.shopify_attributes }}
+>
+  <fieldset
+    class="image-property-picker__fieldset"
+    aria-labelledby="{{ legend_id }}"
+  >
+    <legend
+      id="{{ legend_id }}"
+      class="image-property-picker__legend"
+    >
+      {{ property_name | escape }}
+      <span
+        class="image-property-picker__value"
+        ref="selectedLabel"
+      ></span>
+    </legend>
+    <div class="image-property-picker__options">
+      {% content_for 'blocks' %}
+    </div>
+  </fieldset>
+
+  <input
+    type="hidden"
+    name="properties[{{ property_name | escape }}]"
+    form="{{ product_form_id }}"
+    ref="labelInput"
+    value=""
+    disabled
+  >
+  <input
+    type="hidden"
+    name="properties[_selected_image]"
+    form="{{ product_form_id }}"
+    ref="imageInput"
+    value=""
+    disabled
+  >
+</image-property-picker>
+
+{% stylesheet %}
+  .image-property-picker__fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .image-property-picker__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xs);
+    padding: 0;
+    margin-block-end: var(--padding-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .image-property-picker__value {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+
+  .image-property-picker__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-sm);
+  }
+
+  .image-property-option {
+    position: relative;
+    display: block;
+    min-width: 0;
+    border: var(--variant-picker-border-width, 1px) solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+    border-radius: var(--style-border-radius-xs);
+    cursor: pointer;
+    transition: border-color var(--animation-speed) var(--animation-easing);
+  }
+
+  .image-property-option:hover {
+    border-color: rgb(var(--color-foreground-rgb) / var(--opacity-50));
+  }
+
+  .image-property-option:has(input:checked) {
+    border-color: var(--color-foreground);
+    outline: var(--focus-outline-width) solid var(--color-foreground);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  .image-property-option:has(input:focus-visible) {
+    outline: var(--focus-outline-width) solid var(--color-foreground);
+    outline-offset: calc(var(--focus-outline-offset) * 2);
+  }
+
+  .image-property-option__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .image-property-option__image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: var(--image-property-height);
+    object-fit: contain;
+    border-radius: inherit;
+  }
+
+  .image-property-option__placeholder {
+    display: block;
+    width: var(--image-property-height);
+    height: var(--image-property-height);
+    fill: rgb(var(--color-foreground-rgb) / var(--opacity-50));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-property-option {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.image_property_picker",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_image-property-option"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "property_name",
+      "label": "t:settings.property_name",
+      "info": "t:info.image_property_name",
+      "default": "t:text_defaults.image_property_name"
+    },
+    {
+      "type": "checkbox",
+      "id": "gift_cards_only",
+      "label": "t:settings.gift_cards_only",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "t:settings.height",
+      "min": 32,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.image_property_picker",
+      "category": "t:categories.product",
+      "blocks": {
+        "option_1": {
+          "type": "_image-property-option"
+        },
+        "option_2": {
+          "type": "_image-property-option"
+        }
+      },
+      "block_order": ["option_1", "option_2"]
+    }
+  ]
+}
+{% endschema %}

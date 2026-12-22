@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "image_property_option": "Image option",
+    "image_property_picker": "Image property picker",
     "404": "404",
     "custom_section": "사용자 지정 섹션",
     "icon": "아이콘",
@@ -171,6 +173,8 @@
     "disclosures": "고지 사항"
   },
   "settings": {
+    "gift_cards_only": "Show on gift cards only",
+    "property_name": "Property name",
     "autoplay": "자동 재생",
     "background": "배경",
     "border_radius": "모서리 반경",
@@ -1055,6 +1059,8 @@
     "featured_collection_h3": "<h3>추천 컬렉션</h3>"
   },
   "text_defaults": {
+    "image_property_name": "Card image",
+    "image_property_option": "Option",
     "collapsible_row": "축소 가능 행",
     "button_label": "지금 쇼핑하기",
     "heading": "제목",
@@ -1093,6 +1099,7 @@
     "disclosures": "고지 사항"
   },
   "info": {
+    "image_property_name": "Saved with the order under this name. The chosen image also shows on the gift card page.",
     "carousel_layout_on_mobile": "모바일에서는 항상 캐러셀이 사용됩니다.",
     "video_alt_text": "보조 기술 사용자를 위해 비디오를 설명하세요",
     "video_autoplay": "비디오는 기본적으로 음소거됩니다",

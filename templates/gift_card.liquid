@@ -123,9 +123,10 @@
     <main class="gift-card__main">
       <div class="gift-card__image-wrapper">
         {%- liquid
-          # Purchased design, in order: the _design_image URL saved by blocks/buy-buttons.liquid,
-          # the gift card's variant, the _variant_id property, then the product image.
-          assign design_image_url = gift_card.properties['_design_image']
+          # Purchased design, in order: the _selected_image URL saved by blocks/image-property-picker.liquid,
+          # the _design_image URL saved by blocks/buy-buttons.liquid, the gift card's variant,
+          # the _variant_id property, then the product image.
+          assign design_image_url = gift_card.properties['_selected_image'] | default: gift_card.properties['_design_image']
           assign card_image = gift_card.variant.featured_image | default: gift_card.line_item.variant.featured_image
 
           if design_image_url == blank and card_image == blank and gift_card.product != blank
@@ -154,7 +155,8 @@
             height="480"
             loading="eager"
           >
-        {%- elsif card_image != blank -%}
+        {%- endif -%}
+        {%- if card_image != blank -%}
           {%- assign card_image_alt = card_image.alt | default: gift_card.product.title | escape -%}
           {{
             card_image

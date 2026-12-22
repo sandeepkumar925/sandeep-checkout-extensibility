@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "image_property_option": "Image option",
+    "image_property_picker": "Image property picker",
     "404": "404",
     "custom_section": "Benutzerdefinierter Abschnitt",
     "icon": "Symbol",
@@ -171,6 +173,8 @@
     "disclosures": "Pflichtangaben"
   },
   "settings": {
+    "gift_cards_only": "Show on gift cards only",
+    "property_name": "Property name",
     "autoplay": "Autoplay",
     "background": "Hintergrund",
     "border_radius": "Eckenradius",
@@ -1055,6 +1059,8 @@
     "featured_collection_h3": "<h3>Vorgestellte Kategorie</h3>"
   },
   "text_defaults": {
+    "image_property_name": "Card image",
+    "image_property_option": "Option",
     "collapsible_row": "Einklappbare Zeile",
     "button_label": "Jetzt einkaufen",
     "heading": "Überschrift",
@@ -1093,6 +1099,7 @@
     "disclosures": "Pflichtangaben"
   },
   "info": {
+    "image_property_name": "Saved with the order under this name. The chosen image also shows on the gift card page.",
     "video_alt_text": "Beschreibe das Video für Benutzer von Hilfstechnologien",
     "video_autoplay": "Videos werden standardmäßig stummgeschaltet",
     "video_external": "Verwende eine YouTube- oder Vimeo-URL",

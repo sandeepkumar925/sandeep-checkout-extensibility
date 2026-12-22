@@ -30,6 +30,9 @@
   /* border: 1px solid var(--color-border); */
   /* border-radius: var(--style-border-radius-lg); */
   overflow: hidden;
+
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .gift-card__image-wrapper:has(.gift-card__image-generic) {
