@@ -380,5 +380,397 @@
       "success_moderated": "评论已发布，等待审核",
       "success": "评论已发布"
     }
+  },
+  "shopify": {
+    "checkout": {
+      "general": {
+        "map": {
+          "cluster_title": {
+            "one": "包含 {{number}} 个标记的簇"
+          }
+        }
+      },
+      "customer_account": {
+        "saved_address_option_description": {
+          "one": "您有 {{count}} 个已保存的地址。"
+        }
+      },
+      "stock": {
+        "item_label": {
+          "one": "{{count}} 项"
+        },
+        "unfulfillable_product": {
+          "message": {
+            "one": "此商品不再支持%{delivery_method}。"
+          },
+          "default_message": {
+            "one": "所选的配送方式不再适用于此商品。"
+          }
+        },
+        "unshippable_product": {
+          "header": {
+            "one": "暂无 %{count} 件商品的配送选项"
+          },
+          "message": {
+            "one": "此商品将从您的购物车中移除，因为没有适用于您地址的配送方式。"
+          }
+        },
+        "out_of_stock": {
+          "missing_items": {
+            "title": {
+              "one": "{{count}} 件商品已不再可用"
+            },
+            "some_available_notice": {
+              "one": "其余商品仍可结算。缺货商品将从购物车中移除。"
+            },
+            "none_available_notice": {
+              "one": "此商品已无货，并已从您的购物车中移除。"
+            }
+          }
+        }
+      },
+      "contextual_availability": {
+        "title": {
+          "one": "商品不可用"
+        },
+        "products_not_available": {
+          "one": "此商品将从您的购物车中移除，因为它在您所在的国家/地区无法购买。"
+        },
+        "all_products_in_cart_unavailable": {
+          "one": "此产品在您所在的国家/地区暂不可用。"
+        }
+      },
+      "merchandise_unavailable_in_buyer_location": {
+        "remove_items_action": {
+          "one": "移除不可用的商品"
+        }
+      },
+      "deliverability": {
+        "not_deliverable": {
+          "title": {
+            "one": "暂无 %{count} 件商品的配送选项"
+          },
+          "message": {
+            "one": "此商品将从您的购物车中移除，因为没有适用于您地址的配送方式。"
+          }
+        }
+      },
+      "order_summary": {
+        "number_items": {
+          "one": "%{count} 个项目"
+        },
+        "view_all_items": {
+          "one": "查看所有 %{count} 个项目"
+        },
+        "discount_title_stacking": {
+          "one": "折扣"
+        },
+        "discount_order_stacking": {
+          "one": "订单折扣"
+        },
+        "subtotal_label_with_quantity": {
+          "one": "小计 · %{count} 件商品"
+        },
+        "pickup_unavailable_banner_title": {
+          "one": "暂无商店可用您的商品"
+        },
+        "pickup_unavailable_banner_title_with_country": {
+          "one": "在 %{country} 没有商店提供您的商品"
+        },
+        "unit_price": {
+          "per_item": {
+            "one": "每件价格为 %{price}，共 %{count} 件"
+          }
+        },
+        "expand_component_information": {
+          "one": "显示 %{count} 个项目"
+        },
+        "collapse_component_information": {
+          "one": "隐藏 %{count} 个项目"
+        },
+        "discount_discovery": {
+          "merchandise_quantity_label": {
+            "one": "%{count} 个项目"
+          }
+        }
+      },
+      "shipping": {
+        "shipping_method_first_shipment_group_title": {
+          "one": "第一批货件"
+        },
+        "shipping_method_recurring_shipments_group_title": {
+          "one": "定期发货"
+        },
+        "estimated_delivery_date": {
+          "one": "%{count} 个工作日"
+        },
+        "unbranded_description_with_fulfillment_days": {
+          "one": "将在 %{count} 个工作日内发货"
+        },
+        "unbranded_description_with_fulfillment_weeks": {
+          "one": "将在 %{count} 周内发货"
+        },
+        "other_method": {
+          "one": "还有 %{count} 种其他可用方法，起价为"
+        },
+        "subscription_delivery_description": {
+          "free_shipping_cycles": {
+            "one": "再配送 %{count} 次免运费"
+          },
+          "free_shipping_cycles_delivery_not_included": {
+            "one": "配送 %{count} 次免运费"
+          },
+          "first_n_order_free_with_cycle": {
+            "one": "再配送 %{count} 次免运费，之后每次运费为 %{recurring_order_shipping_price}"
+          },
+          "first_n_order_free_with_cycle_delivery_not_included": {
+            "one": "%{count} 次配送免运费，之后每次运费为 %{recurring_order_shipping_price}"
+          },
+          "max_cycles_base_shipping": {
+            "one": "再配送 %{count} 件，需支付 %{shipping_price}"
+          },
+          "max_cycles_base_shipping_delivery_not_included": {
+            "one": "%{count} 次配送，费用为 %{shipping_price}"
+          },
+          "prepaid_free_shipping_with_cycles": {
+            "one": "前%{cycle}次免运费，之后每次运费为%{recurring_order_shipping_price}"
+          },
+          "prepaid_order_one_cycle": {
+            "one": "%{shipping_price} 配送 %{count} 次（每次 %{per_delivery_cost}）"
+          },
+          "prepaid_order_one_cycle_delivery_not_included": {
+            "one": "%{count} 次配送共计 %{shipping_price}（每次配送 %{per_delivery_cost}）"
+          },
+          "prepaid_order_no_cycle": {
+            "one": "%{shipping_price} 可供 %{count} 次配送（每次 %{per_delivery_cost}），之后每次 %{recurring_order_shipping_price}"
+          },
+          "prepaid_order_no_cycle_delivery_not_included": {
+            "one": "%{count} 次配送费用为 %{shipping_price}（每次配送费用为 %{per_delivery_cost}），之后每次配送费用为 %{recurring_order_shipping_price}"
+          },
+          "prepaid_delivery_frequency": {
+            "one": "用于 %{count} 次配送"
+          },
+          "subscription_delivery_frequency": {
+            "day": {
+              "one": "每隔 %{count} 天"
+            },
+            "week": {
+              "one": "每隔 %{count} 周"
+            },
+            "month": {
+              "one": "每隔%{count}个月"
+            },
+            "year": {
+              "one": "每隔%{count}年"
+            }
+          },
+          "first_n_order_free": {
+            "one": "首 %{count} 单免费"
+          },
+          "free_for_first_n_order": {
+            "one": "前 %{count} 笔订单"
+          }
+        },
+        "split_shipping_shipment_count_notice_one_time_purchase": {
+          "one": "您的订单将分 %{count} 个包裹送达"
+        },
+        "split_shipping_arrives_in_shipments": {
+          "one": "将在 %{count} 个货件中送达"
+        }
+      },
+      "payment": {
+        "discount_codes_removed_summary": {
+          "one": "已移除 %{count} 个折扣码"
+        },
+        "discount_codes_modified_summary": {
+          "one": "%{count} 个折扣码已被修改"
+        },
+        "discount_codes_removed_or_modified_summary": {
+          "one": "%{count} 个折扣码已被移除或修改"
+        },
+        "discount_show_more_warnings": {
+          "one": "显示另外 %{count} 条"
+        },
+        "crypto_payment_method": {
+          "cashback_descriptor": {
+            "one": "您将在第 %{count} 天收到返现"
+          }
+        },
+        "order_covered_by_gift_cards_notice": {
+          "one": "您的订单由您的礼品卡支付"
+        },
+        "card_fields_unavailable_html": {
+          "one": "目前暂不支持信用卡和借记卡支付。<br><a href=\"%{current_url}\">刷新此页面</a>或尝试其他支付方式。"
+        },
+        "pending_payment": {
+          "oxxo": {
+            "days_left": {
+              "one": "%{count} 天"
+            }
+          }
+        },
+        "expired_cards_info": {
+          "one": "有 %{count} 张已过期卡片，您可以在账户中查看并编辑。"
+        },
+        "order_edit_banner_items_added": {
+          "one": "已添加 %{count}"
+        }
+      },
+      "shipping_errors": {
+        "shipping_method_not_available_generic": {
+          "one": "购物车中的部分商品无法配送至您输入的地址。请检查地址是否正确并重试，或选择其他地址。"
+        },
+        "shipping_method_not_available_updated": {
+          "one": "您添加的商品不支持配送至您所在的地区。请移除该商品后再进行结算，或联系商家。"
+        }
+      },
+      "processing": {
+        "wait": {
+          "medium": {
+            "one": "您的订单正在处理中。预计等待时间为 %{count} 分钟。"
+          }
+        }
+      },
+      "thank_you": {
+        "login_reorder_link_text": {
+          "one": "也购买此产品"
+        },
+        "gift_card_confirmation_by_text_typ": {
+          "one": "您将在几分钟内收到一条包含礼品卡的短信。"
+        },
+        "gift_card_confirmation_by_email_typ": {
+          "one": "您将在几分钟内收到一封包含礼品卡的电子邮件。"
+        },
+        "gift_card_email_title": {
+          "one": "礼品卡已通过电子邮件发送"
+        },
+        "gift_card_text_title": {
+          "one": "礼品卡已通过短信发送"
+        },
+        "gift_card_resent_confirmation": {
+          "one": "礼品卡已重发。"
+        },
+        "gift_card_resend_failure": {
+          "one": "重新发送您的礼品卡时遇到问题。请重试或联系我们。"
+        }
+      },
+      "review": {
+        "blocks": {
+          "pickup_items_at": {
+            "one": "在以下地点取回 %{count} 件物品："
+          },
+          "ship_items_to": {
+            "one": "向以下地址寄送 %{count} 件商品："
+          }
+        }
+      },
+      "order_payment_collection": {
+        "changes_summary": {
+          "added": {
+            "one": "已添加 %{count}"
+          }
+        }
+      },
+      "open_graph_meta_tag": {
+        "title_with_products": {
+          "one": "购买 %{product_name} 和 %{count} 件其他商品"
+        }
+      },
+      "subscriptions": {
+        "recurring_total_intervals": {
+          "day": {
+            "one": "%{count} 天"
+          },
+          "week": {
+            "one": "%{count} 周"
+          },
+          "month": {
+            "one": "%{count} 个月"
+          },
+          "year": {
+            "one": "%{count} 年"
+          }
+        },
+        "recurring_totals_by_interval": {
+          "day": {
+            "one": "每隔%{count}天 %{total_price}"
+          },
+          "week": {
+            "one": "每隔%{count}周为%{total_price}"
+          },
+          "month": {
+            "one": "每隔%{count}个月%{total_price}"
+          },
+          "year": {
+            "one": "每隔%{count}年%{total_price}"
+          }
+        },
+        "recurring_totals_with_policies": {
+          "first_cycles": {
+            "one": "前 %{count} 次付款，每次 %{total_price}"
+          },
+          "following_cycles_by_interval": {
+            "day": {
+              "one": "，然后每隔%{count}天支付%{total_price}"
+            },
+            "week": {
+              "one": "，然后每隔%{count}周支付%{total_price}"
+            },
+            "month": {
+              "one": "，然后每隔%{count}个月支付%{total_price}"
+            },
+            "year": {
+              "one": "，然后每隔%{count}年支付%{total_price}"
+            }
+          }
+        },
+        "recurring_totals_with_initial_order_shipping_discount_with_policies": {
+          "first_cycles": {
+            "one": "，然后支付 %{count} 次，每次 %{total_price}"
+          }
+        }
+      },
+      "throttle": {
+        "estimated_wait_time": {
+          "one": "预计等待时间：{{count}} 分钟"
+        }
+      },
+      "pickup_point": {
+        "pickup_unavailable_banner_title": {
+          "one": "暂无适用于您商品的自提点"
+        },
+        "paginator": {
+          "header": {
+            "one": "正在显示第 %{first} 至 %{last} 个，共 %{count} 个点"
+          },
+          "selected_pickup_point_label": {
+            "one": "%{count} 个中的第 %{pickup_point_index} 个点"
+          },
+          "selected_page": {
+            "one": "%{first} - %{last}，共 %{count} 分"
+          }
+        },
+        "number_of_pickup_points_near_location": {
+          "one": "您附近有 %{count} 个自提点"
+        }
+      },
+      "notice_banner": {
+        "validation_errors_banner": {
+          "heading": {
+            "one": "有 {{count}} 个错误："
+          }
+        }
+      },
+      "review_address_modal": {
+        "subtitle": {
+          "one": "此订单将寄送至由 {{merchant}} 提供的地址。请选择一个收货地址。"
+        }
+      },
+      "local_pickup": {
+        "unavailable_item_count": {
+          "one": "%{count} 件商品无货"
+        }
+      }
+    }
   }
 }
