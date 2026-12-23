@@ -155,8 +155,7 @@
             height="480"
             loading="eager"
           >
-        {%- endif -%}
-        {%- if card_image != blank -%}
+        {%- elsif card_image != blank -%}
           {%- assign card_image_alt = card_image.alt | default: gift_card.product.title | escape -%}
           {{
             card_image
